@@ -1,13 +1,142 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>How to Use EIEF Automation Engine</title>
+<title>How to Use EIEF Core and the Automation Engine</title>
 <style>
-:root{color-scheme:light;--nav:#142d43;--accent:#087a76;--line:#dbe4eb;--muted:#536878}*{box-sizing:border-box}body{margin:0;background:#f1f5f8;color:#182d40;font:16px/1.65 system-ui,sans-serif}header{padding:36px max(24px,5vw);background:var(--nav);color:#fff}header h1{max-width:900px;font-size:clamp(28px,4vw,44px);line-height:1.12;margin:10px 0}header p{max-width:850px;color:#d5e4ed;margin:0}.eyebrow{font-size:13px;letter-spacing:1.2px;color:#7ee2d6;font-weight:700}.layout{max-width:1320px;margin:auto;display:grid;grid-template-columns:260px 1fr;gap:26px;padding:24px}nav{align-self:start;position:sticky;top:12px;background:white;border:1px solid var(--line);border-radius:12px;padding:16px}nav input{width:100%;padding:10px;border:1px solid #94a7b6;border-radius:6px;font:inherit}nav a{display:block;color:#18495c;padding:4px 1px;text-decoration:none;font-size:14px}nav a:hover{text-decoration:underline}main{min-width:0}section{background:white;border:1px solid var(--line);border-radius:12px;padding:clamp(18px,3vw,30px);margin-bottom:18px;scroll-margin-top:12px}h2{font-size:24px;line-height:1.25;margin:0 0 12px;color:#113b53}h3{font-size:18px;margin:22px 0 6px}p{margin:10px 0}pre{background:#152c40;color:#eef8ff;border-radius:8px;padding:16px;white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.6 ui-monospace,Consolas,monospace}code{overflow-wrap:anywhere}table{border-collapse:collapse;width:100%;text-align:left}td,th{border-bottom:1px solid var(--line);padding:10px;vertical-align:top}th{background:#e9f2f3}.note{border-left:4px solid var(--accent);background:#e9f6f5;padding:12px 15px}.warn{border-left-color:#b26c14;background:#fff5df}.small{font-size:14px;color:var(--muted)}a{color:#086d70}footer{padding:24px;color:var(--muted)}[hidden]{display:none!important}@media(max-width:780px){.layout{display:block;padding:12px}nav{position:static;margin-bottom:20px}table{font-size:14px}}@media print{nav{display:none}.layout{display:block}section{break-inside:avoid;box-shadow:none}header{background:white;color:black}header p{color:#333}pre{background:#eee;color:black}}
+:root{color-scheme:light;--nav:#142d43;--accent:#087a76;--line:#dbe4eb;--muted:#536878}*{box-sizing:border-box}body{margin:0;background:#f1f5f8;color:#182d40;font:16px/1.65 system-ui,sans-serif}header{padding:36px max(24px,5vw);background:var(--nav);color:#fff}header h1{max-width:900px;font-size:clamp(28px,4vw,44px);line-height:1.12;margin:10px 0}header p{max-width:850px;color:#d5e4ed;margin:0}.eyebrow{font-size:13px;letter-spacing:1.2px;color:#7ee2d6;font-weight:700}.layout{max-width:1320px;margin:auto;display:grid;grid-template-columns:260px 1fr;gap:26px;padding:24px}nav{align-self:start;position:sticky;top:12px;max-height:calc(100vh - 24px);overflow-y:auto;background:white;border:1px solid var(--line);border-radius:12px;padding:16px}nav input{width:100%;padding:10px;border:1px solid #94a7b6;border-radius:6px;font:inherit}nav a{display:block;color:#18495c;padding:4px 1px;text-decoration:none;font-size:14px}nav a:hover{text-decoration:underline}main{min-width:0}section{background:white;border:1px solid var(--line);border-radius:12px;padding:clamp(18px,3vw,30px);margin-bottom:18px;scroll-margin-top:12px}h2{font-size:24px;line-height:1.25;margin:0 0 12px;color:#113b53}h3{font-size:18px;margin:22px 0 6px}p{margin:10px 0}pre{background:#152c40;color:#eef8ff;border-radius:8px;padding:16px;white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.6 ui-monospace,Consolas,monospace}code{overflow-wrap:anywhere}table{border-collapse:collapse;width:100%;text-align:left}td,th{border-bottom:1px solid var(--line);padding:10px;vertical-align:top}th{background:#e9f2f3}.note{border-left:4px solid var(--accent);background:#e9f6f5;padding:12px 15px}.warn{border-left-color:#b26c14;background:#fff5df}.small{font-size:14px;color:var(--muted)}a{color:#086d70}footer{padding:24px;color:var(--muted)}[hidden]{display:none!important}@media(max-width:780px){.layout{display:block;padding:12px}nav{position:static;max-height:none;margin-bottom:20px}table{font-size:14px}}@media print{nav{display:none}.layout{display:block}section{break-inside:avoid;box-shadow:none}header{background:white;color:black}header p{color:#333}pre{background:#eee;color:black}}
 </style></head><body>
-<header><div class="eyebrow">OPERATING MANUAL · VERSION 2.0.0</div><h1>How to Use EIEF Automation Engine</h1><p>Install, configure and operate the autonomous companion to EIEF Core for development, security, evidence and recovery.</p></header>
-<div class="layout"><nav aria-label="Manual navigation"><label for="search"><strong>Search manual</strong></label><input id="search" type="search" placeholder="e.g. backup, CI/CD, Claude"><p class="small" id="matches" role="status">All chapters</p><div id="toc"></div></nav>
+<header><div class="eyebrow">USER MANUAL · EIEF CORE 1.0 · AUTOMATION ENGINE 2.0</div><h1>How to Use EIEF Core and the Automation Engine</h1><p>Set up EIEF in your AI assistant, resume a project from a checkpoint, or configure the optional automation engine.</p></header>
+<div class="layout"><nav aria-label="Manual navigation"><label for="search"><strong>Search manual</strong></label><input id="search" type="search" placeholder="e.g. Gemini, checkpoint, backup"><p class="small" id="matches" role="status">All chapters</p><div id="toc"></div></nav>
 <main>
-<section id="overview"><h2>1. Overview and capabilities</h2><p>EIEF Core defines the control requirements. The toolkit runs bounded automation and records outcomes. An AI coding assistant or a reviewed command performs development tasks. Independent review and release approval remain separate.</p>
+<section id="skill-setup"><h2>Choose the EIEF files for your assistant</h2>
+<p>Clone the framework on a trusted computer, or use an existing reviewed checkout. You can also download the portable Markdown file directly and use it as a text reference.</p>
+<pre class="sh"><code>git clone https://github.com/f5digitalpk/eief.git
+cd eief</code></pre>
+<p>For a skill upload, make a ZIP of the <strong>committed EIEF Core directory</strong>. Run this command in the root of a reviewed EIEF Git checkout. It writes <code>eief-core.zip</code> beside the checkout, with <code>eief-core/SKILL.md</code>, the references and the offline helpers inside. Choose a fresh output path if you already have a ZIP there.</p>
+<pre class="sh"><code>git archive --format=zip --prefix=eief-core/ -o ../eief-core.zip HEAD:skills/eief-core</code></pre>
+<p>Without Git, download the repository ZIP from the <strong>Code</strong> menu on GitHub, extract it, then compress just the <code>skills/eief-core</code> folder. Inspect the new archive for <code>eief-core/SKILL.md</code>.</p>
+<p>For a chat or Gem, use the <a href="https://github.com/f5digitalpk/eief/raw/refs/heads/main/skills/portable/eief-core.md">portable Markdown reference</a> or a smaller packet. These chat workflows need no engine, provider API key or running service. The optional local examples use Python 3.9+ and Git. If your Python 3 executable is <code>python3</code> or <code>py -3</code>, substitute it for <code>python</code>.</p>
+<p>When uploading a shared skill or configuring shared knowledge, include only the framework. Keep private project checkpoints in approved project storage. A public framework file and a private task packet have different audiences.</p>
+<p><strong>Try after setup</strong></p>
+<blockquote>
+<p>Use EIEF Core. A second RSVP request creates a duplicate registration. Select the starting profile, propose one regression test, and tell me what evidence would show the bug is fixed.</p>
+</blockquote>
+<p>A useful response selects the <code>fix</code> profile and proposes submitting the same request twice and checking the stored count. The response should label the test as unrun until execution evidence is available. This checks whether the assistant can apply the guidance. The installed or enabled list is where you verify native installation.</p>
+<p>Refresh a saved ZIP or knowledge file when adopting a new reviewed EIEF revision. Previously uploaded copies may still contain the older instructions.</p>
+</section>
+<section id="chatgpt"><h2>ChatGPT · Install a skill or use project instructions</h2>
+<ol type="1">
+<li>Open <strong>Plugins</strong> in the ChatGPT sidebar. Select <strong>Skills</strong>, open <strong>Add</strong>, choose <strong>Upload from your computer</strong>, and select <code>eief-core.zip</code>.</li>
+<li>Review any upload status. Confirm <strong>EIEF Core</strong> appears under <strong>Installed</strong>. Availability depends on your workspace and its upload permissions.</li>
+<li>In a new chat, ask “Use EIEF Core” and give it the RSVP task from the setup chapter. Provide approved source files or repository access if you want the assistant to exercise the change.</li>
+</ol>
+<p><strong>Project alternative.</strong> If native skills are unavailable and your workspace permits file use, create a ChatGPT Project. Upload <code>skills/portable/eief-core.md</code> as a project source and add the instruction below in project settings. Start subsequent chats inside that Project. For a one-off conversation, paste a scoped packet directly.</p>
+<blockquote>
+<p>Use EIEF Core from the attached reference. Choose the relevant task profile, verify the current candidate and approvals, and report observed results and open items.</p>
+</blockquote>
+<p><a href="https://help.openai.com/en/articles/20001066-skills-in-chatgpt">ChatGPT Skills</a> · <a href="https://help.openai.com/en/articles/10169521-projects-in-chatgpt">ChatGPT Projects</a></p>
+</section>
+<section id="claude"><h2>Claude · Upload and enable the skill</h2>
+<ol type="1">
+<li>Use the ZIP from the setup chapter. Inside it, <code>eief-core/SKILL.md</code> sits alongside the <code>references</code> and <code>scripts</code> directories. Uploading the whole GitHub repository adds an extra directory level.</li>
+<li>In Claude’s sidebar, open <strong>Plugins</strong>, select <strong>Add → Upload plugin</strong>, and choose the ZIP. Accounts with the <strong>Customize</strong> layout can use <strong>Customize → Skills → + → Create skill → Upload a skill</strong>.</li>
+<li>Find EIEF Core in your plugins or skills and check it is enabled. Start a new chat and ask it to apply EIEF Core to the RSVP task. Claude skills require code execution and permission to use custom skills.</li>
+<li>If upload is unavailable, check the workspace policy. Where ordinary document sharing is permitted, use the portable file or paste a scoped packet into a chat and ask Claude to apply it.</li>
+</ol>
+<p><a href="https://support.claude.com/en/articles/12512180-use-skills-in-claude">Claude’s skill instructions</a></p>
+</section>
+<section id="gemini"><h2>Gemini · Create a Gem with EIEF knowledge</h2>
+<ol type="1">
+<li>On the Gemini website, open <strong>Gems</strong> (under <strong>Settings</strong> where shown) and choose <strong>New Gem</strong>. Name it <strong>EIEF Core</strong>.</li>
+<li>Paste the instruction below into the Gem’s instructions. Under <strong>Knowledge → Add files</strong>, upload <code>skills/portable/eief-core.md</code>. If Markdown is rejected, save a plain-text copy as <code>eief-core.txt</code> and add it.</li>
+<li>Save the Gem. Open it from your Gems list and try the RSVP task. The Gem supplies reusable guidance. Run the Python checker locally when you need a validated checkpoint.</li>
+<li>In an ordinary Gemini chat, you can instead paste a task packet and the instruction below. Keep private handovers out of a Gem shared with other people.</li>
+</ol>
+<blockquote>
+<p>Use EIEF Core from the attached reference. Choose the relevant task profile, verify the current candidate and approvals, and report observed results and open items.</p>
+</blockquote>
+<p><a href="https://support.google.com/gemini/answer/15146780?hl=en">Google’s Gem setup guide</a></p>
+</section>
+<section id="deepseek"><h2>DeepSeek · Use a task packet in chat</h2>
+<ol type="1">
+<li>From the EIEF checkout, generate the packet below. It contains the <code>fix</code> profile sections and fits within 4,096 UTF-8 bytes. Only the approved packet content needs to go to the provider.</li>
+<li>Open DeepSeek Chat. Paste the packet into the message, or attach a plain-text copy when the chat offers file input. Add “Use this EIEF guidance for this task” and the RSVP prompt from the setup chapter.</li>
+<li>Check that the reply identifies the <code>fix</code> route and the duplicate-request test. For another conversation, supply a fresh packet. To resume ongoing work, use the private handover packet from the next chapter, subject to approval to share it with that provider.</li>
+</ol>
+<pre class="sh"><code>python skills/eief-core/scripts/context.py packet --profile fix --max-bytes 4096</code></pre>
+<p>If local Python is unavailable, copy the relevant sections from the portable Markdown guide. This is a chat workflow. The optional engine’s DeepSeek API adapter has a separate configuration and approval process.</p>
+<p><a href="https://api-docs.deepseek.com/guides/build_a_chatbot/">DeepSeek chat capabilities</a></p>
+</section>
+<section id="resume-checkpoint"><h2>Resume a project from a checkpoint</h2>
+<p>An alumni team is fixing duplicate event RSVPs. The first engineer stops while an import is outstanding. The next engineer can test the fix locally. Release remains on hold, and the import’s outcome needs confirmation before anyone retries it. The record IDs below are synthetic.</p>
+<h3 id="session-1--save-the-reviewed-state">Session 1 · Save the reviewed state</h3>
+<p>Run the commands from the EIEF checkout. The example assumes a neighbouring, clean Git checkout at <code>../alumni</code>. Set <code>APP</code> to a real application checkout you can inspect. For a standalone rehearsal, you can use a disposable copy of any clean Git project as the synthetic candidate. The setup creates a fresh temporary directory for sample data. For actual work select a persistent, access-controlled state directory outside Git. On Windows verify its ACL restricts access to authorised users. Keep the printed path for the next session.</p>
+<p><strong>macOS or Linux</strong></p>
+<pre class="sh"><code>APP=../alumni
+STATE=$(mktemp -d)
+REV=$(git -C &quot;$APP&quot; rev-parse --verify HEAD)
+git -C &quot;$APP&quot; status --short
+echo &quot;$STATE&quot;</code></pre>
+<p><strong>Windows PowerShell</strong></p>
+<pre class="powershell"><code>$APP = &quot;../alumni&quot;
+$STATE = Join-Path ([IO.Path]::GetTempPath()) (&quot;eief-&quot; + [guid]::NewGuid().ToString(&quot;N&quot;))
+New-Item -ItemType Directory -Path $STATE | Out-Null
+$REV = git -C &quot;$APP&quot; rev-parse --verify HEAD
+git -C &quot;$APP&quot; status --short
+Write-Output $STATE</code></pre>
+<p>Confirm Git returned the full commit ID and an empty status listing. Stop if either command fails. For uncommitted work, first establish an immutable candidate that includes those edits. From the EIEF checkout, run the following command in either shell.</p>
+<pre class="sh"><code>python skills/eief-core/scripts/context.py draft &quot;$STATE/first.json&quot; --project alumni-portal --task rsvp-17 --revision &quot;$REV&quot;</code></pre>
+<p>Open <code>first.json</code> in the private directory. Keep the generated schema, project, task and revision. Fill these fields after reviewing the source records. The dates are inclusive UTC calendar dates in YYYY-MM-DD format. Use the current UTC date for both dates for this one-day rehearsal. For a real checkpoint use the actual review date and agreed review deadline.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Field</th>
+<th>Sample value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>goal</td>
+<td>Fix duplicate RSVP registrations.</td>
+</tr>
+<tr class="even">
+<td>acceptance</td>
+<td>Two identical RSVP requests produce exactly one registration.</td>
+</tr>
+<tr class="odd">
+<td>authority_ref</td>
+<td>decision/D-17@2</td>
+</tr>
+<tr class="even">
+<td>next_action</td>
+<td>Run the duplicate-RSVP regression locally and ask Operations for the import outcome.</td>
+</tr>
+<tr class="odd">
+<td>reviewed_on, review_by</td>
+<td>For the rehearsal, obtain today’s UTC date with the command below.</td>
+</tr>
+</tbody>
+</table>
+<pre class="sh"><code>python -c &quot;from datetime import datetime, timezone; print(datetime.now(timezone.utc).date())&quot;</code></pre>
+<p>Set the <code>records</code> array to the following value and save the reviewed snapshot.</p>
+<pre class="json"><code>[
+  {&quot;id&quot;:&quot;H-17&quot;,&quot;kind&quot;:&quot;hold&quot;,&quot;note&quot;:&quot;Release owner holds deployment pending the duplicate-RSVP regression.&quot;,&quot;source&quot;:&quot;decision/D-17@2&quot;},
+  {&quot;id&quot;:&quot;JOB-9&quot;,&quot;kind&quot;:&quot;job&quot;,&quot;note&quot;:&quot;Operations must confirm the outcome of the earlier RSVP import.&quot;,&quot;source&quot;:&quot;queue/JOB-9@1&quot;}
+]</code></pre>
+<h3 id="session-2--verify-what-survived-the-handover">Session 2 · Verify what survived the handover</h3>
+<p>Return to the EIEF checkout. Restore <code>APP</code> and <code>STATE</code> to the application and the saved private directory. Obtain the current revision independently. In a POSIX shell use <code>REV=$(git -C "$APP" rev-parse --verify HEAD)</code>. In PowerShell use <code>$REV = git -C "$APP" rev-parse --verify HEAD</code>. Check <code>git -C "$APP" status --short</code> again. Verify the controlling decision, access and queue state through their owners. If the queue is unavailable, keep the job open.</p>
+<p>For this rehearsal, duplicate <code>first.json</code> as <code>current.json</code> in the private directory. Keep <code>first.json</code> as the preceding reviewed checkpoint. In <code>current.json</code>, deliberately remove the <strong>JOB-9</strong> object (and the separating comma), leaving just <strong>H-17</strong> in the array. From the EIEF checkout run:</p>
+<pre class="sh"><code>python skills/eief-core/scripts/context.py packet --profile handover --project alumni-portal --task rsvp-17 --revision &quot;$REV&quot; --checkpoint &quot;$STATE/current.json&quot; --previous &quot;$STATE/first.json&quot; --max-bytes 8192</code></pre>
+<p><strong>Expected refusal.</strong> The command returns exit code 2 and writes <code>context: carry forward or explicitly resolve open IDs: JOB-9</code> to standard error. It emits no packet. In a real handover, investigate the omission before continuing.</p>
+<p><strong>Repair and resume.</strong> For this example the import outcome is still unknown. Restore the JOB-9 object from the reviewed source to <code>current.json</code>, keep H-17, and run the same command. Expect exit code 0, a packet containing both IDs and controls 35, 37, 38 and 41, and a separate byte count on standard error. If an item was genuinely closed, record its existing ID with kind <code>resolved</code>, a new outcome note and fresh evidence. If the revision changed or the review expired, reconcile the source records and prepare a newly reviewed successor before retrying.</p>
+<h3 id="give-the-next-assistant-the-validated-packet">Give the next assistant the validated packet</h3>
+<p>Check the output against the provider’s approved data scope. Supply the permitted packet in a new ChatGPT, Claude, Gemini or DeepSeek conversation using the setup above. Keep unrelated project data and raw evidence private. Ask:</p>
+<blockquote>
+<p>Use EIEF Core to resume alumni-portal / rsvp-17 from the attached packet. State the candidate, acceptance test, open IDs, and the next authorised step. Identify anything you cannot verify from the current sources.</p>
+</blockquote>
+<p>A correct handover identifies the one-registration acceptance test, leaves H-17 open and asks Operations to reconcile JOB-9 before any import retry. The next engineering step is the local duplicate-RSVP test. When the assistant lacks repository access, it should ask for the test output and label the result unverified. A successful packet check establishes structure and continuity. Access, the job outcome and release approval still come from the current source records.</p>
+<p>If you only have chat access, ask the project owner for the validated, redacted packet. You can also compare scope, dates and open IDs manually and identify the checks you could not independently perform.</p>
+</section>
+<section id="overview"><h2>1. Automation engine overview</h2><p>EIEF Core defines the control requirements. The toolkit runs bounded automation and records outcomes. An AI coding assistant or a reviewed command performs development tasks. Independent review and release approval remain separate.</p>
 <table><thead><tr><th>Integration</th><th>What V2.0 provides</th></tr></thead><tbody>
 <tr><td>VAPT</td><td>Committed secret indicators, Trivy adapter and authorized HTTPS header probes. Full penetration testing and manual findings remain separate.</td></tr>
 <tr><td>GitHub Actions</td><td>Manual-dispatch checks. Candidate-specific evidence and gate CLI for trusted CI.</td></tr>
@@ -20,20 +149,20 @@
 <tr><td>Documentation and policy</td><td>Periodic Markdown status report, searchable manual, expiring operation approvals.</td></tr>
 <tr><td>Cross-platform</td><td>Python CLI, Windows launch script, Linux service template and Docker example.</td></tr>
 </tbody></table><p class="note">External operations start disabled. No installed service, paid API, remote scan or deployment runs merely because the files are present.</p></section>
-<section id="install"><h2>2. Install on Windows</h2><p>Install Git and Python 3.10+. Clone or update a trusted repository, then open PowerShell in its root. Use your existing checkout if available. Keep state outside the repository in a private directory.</p>
-<pre>git clone https://github.com/f5digitalpk/alumverse.git
-cd alumverse
+<section id="install"><h2>2. Install the engine on Windows</h2><p>Install Git and Python 3.10+. Clone or update a trusted repository, then open PowerShell in its root. Use your existing checkout if available. Keep state outside the repository in a private directory.</p>
+<pre>git clone https://github.com/f5digitalpk/eief.git
+cd eief
 $T = "skills/eief-automation-engine"
-$S = "$HOME\.fast-track\alumverse"
+$S = "$HOME\.eief\demo"
 python --version
 git --version
 python -m unittest discover -s "$T" -v
-python "$T/toolkit.py" --state "$S" init alumverse
+python "$T/toolkit.py" --state "$S" init demo
 python "$T/automation.py" --state "$S" init</pre>
 <p>For an existing V1 setup, skip the first init command and use the same state path. If V2 is already configured, skip both init commands. Restrict Windows directory permissions to the service account or operator; Python's POSIX umask is not a Windows ACL.</p><h3>Linux and macOS</h3><pre>T=skills/eief-automation-engine
-S="$HOME/.fast-track/alumverse"
+S="$HOME/.eief/demo"
 python3 -m unittest discover -s "$T" -v
-python3 "$T/toolkit.py" --state "$S" init alumverse
+python3 "$T/toolkit.py" --state "$S" init demo
 python3 "$T/automation.py" --state "$S" init</pre></section>
 <section id="operate"><h2>3. Start and monitor autonomous operation</h2><pre>python "$T/automation.py" --state "$S" tick
 python "$T/automation.py" --state "$S" daemon --interval 15</pre>
@@ -59,11 +188,11 @@ python "$T/automation.py" --state "$S" tick</pre>
 <p>A reviewed scanner command receives <code>FT_SCAN_PATH</code> and must write <code>{"complete":true,"findings":[{"id":"F001","severity":"high"}]}</code> only after successful coverage. Nonzero exit, malformed evidence or blocking findings fail the job. No exploit runner is included.</p>
 <h3>Authorized HTTPS header probe</h3><p>Add an exact approved HTTPS URL to <code>targets</code>, verify ownership and scope, authorize <code>probe:0</code> for the first entry. This sends a single HEAD request, validates TLS via system trust, disallows redirects and checks selected headers. Use only allowed test/staging targets and enforce egress allowlists at the network boundary. No authentication bypass, crawling or exploitation occurs.</p>
 <pre>python "$T/automation.py" --state "$S" enqueue probe:0</pre>
-<p>Apply V4 development module 17 and checklist register module 18. Store private register.json for baseline summary and keep real evidence, risk decisions and independent assessor reports in protected storage. A header check or dependency scan does not equal a full VAPT or certification.</p></section>
-<section id="ci"><h2>6. Continuous integration and release gates</h2><p>The repository-root GitHub Actions workflow is manual dispatch to avoid unapproved runner costs. Select Actions → Fast Track toolkit checks → Run workflow after authorizing execution. It runs regression tests and limited secret indicators. It does not grant release approval. It is intentionally not a mandatory branch protection rule yet.</p>
+<p>Apply EIEF Core development module 17 and checklist register module 18. Store private register.json for baseline summary and keep real evidence, risk decisions and independent assessor reports in protected storage. A header check or dependency scan does not equal a full VAPT or certification.</p></section>
+<section id="ci"><h2>6. Continuous integration and release gates</h2><p>The repository-root GitHub Actions workflow is manual dispatch to avoid unapproved runner costs. Select Actions → EIEF checks → Run workflow after authorizing execution. It runs regression tests and limited secret indicators. It does not grant release approval. It is intentionally not a mandatory branch protection rule yet.</p>
 <pre>python "$T/ci.py" --state "$HOME/.fast-track/ci-run-unique" --checks-only</pre>
 <p>Use a fresh run-specific state directory and clean trusted candidate. For a gate evaluation omit --checks-only and supply trusted independent review JSON via <code>--review</code> (candidate full Git SHA and status pass/fail). The runner cannot authenticate the reviewer; use a protected review process. Obtain application tests, scanner outputs and reviewer evidence through independently trusted integrations. The V1 gate accepts a candidate-bound report.json with checks and open findings, hashes originals, and stops on missing, skipped or failed required checks. Exit 0 is a configured evidence pass, 1 a hold, 2 an error. Follow the README for report schema. Protect the policy and gate code from untrusted pull requests. Configure branch requirements and push/PR triggers only with approval. Never deploy automatically from this gate.</p></section>
-<section id="ai"><h2>7. Multi-AI coordination</h2><p>Configure a supported provider alias and an approved model ID in <code>providers</code>, and a nonzero <code>max_ai_requests_per_day</code>. Select an appropriate model that supports the adapter API, and set the provider's spend limit externally. The toolkit consumes a request reservation before sending and limits configured maximum output tokens. It does not enforce exact billing or vendor token quotas.</p>
+<section id="ai"><h2>7. Optional AI provider APIs for the engine</h2><p>Configure a supported provider alias and an approved model ID in <code>providers</code>, and a nonzero <code>max_ai_requests_per_day</code>. Select an appropriate model that supports the adapter API, and set the provider's spend limit externally. The toolkit consumes a request reservation before sending and limits configured maximum output tokens. It does not enforce exact billing or vendor token quotas.</p>
 <table><tr><th>Alias</th><th>Secret environment variable</th></tr><tr><td>openai</td><td>OPENAI_API_KEY</td></tr><tr><td>claude</td><td>ANTHROPIC_API_KEY</td></tr><tr><td>gemini</td><td>GEMINI_API_KEY</td></tr><tr><td>deepseek</td><td>DEEPSEEK_API_KEY</td></tr></table>
 <pre>"providers": {"claude": {"model": "APPROVED_MODEL_ID"}},
 "max_ai_requests_per_day": 1,
@@ -92,9 +221,9 @@ python "$T/automation.py" --state "$S" tick</pre>
 python "$T/automation.py" --state "$S" enqueue documentation</pre></section>
 <section id="deploy"><h2>12. Run continuously on a server or workstation</h2><p>Windows Task Scheduler can run the supplied deployment/daemon.ps1 at login under a dedicated account with a trusted Python install and private state directory. Linux can adapt deployment/eief.service.example for systemd after reviewing user, paths and permissions. macOS can run the daemon under a reviewed launchd job. Dockerfile is a build example requiring authorized image/package downloads; mount the repo read-only and private state writable, map paths consistently, inject secrets securely, run without network by default, and configure Git safe.directory and permissions deliberately. External operations need scoped egress. The example does not install or start any services.</p>
 <p class="warn">Do not enable recurring external operations until their execution scope, credentials, data handling, spending and operational owner are approved.</p></section>
-<section id="troubleshoot"><h2>13. Troubleshooting and recommended routine</h2><table><tr><th>Symptom</th><th>Action</th></tr><tr><td>Init already exists</td><td>Use the existing state; never delete it just to initialize.</td></tr><tr><td>Resource hold</td><td>Free space safely, check host usage and review configured thresholds.</td></tr><tr><td>Running hold</td><td>Confirm worker stopped and reconcile side effects; then resolve with evidence.</td></tr><tr><td>Stale or blocked job</td><td>Review current revision/config and failed dependency, then enqueue new work.</td></tr><tr><td>Gate hold</td><td>Correct evidence, open findings and independent review; rerun for current SHA.</td></tr><tr><td>External operation fails</td><td>Check approval, key, scope, provider/API, scanner cache or isolated database. Reconcile before a fresh job.</td></tr><tr><td>Dashboard disconnected</td><td>Check loopback service process and port; restart with same state.</td></tr></table><p>Each development session: load V4, reconcile project state and permissions, assess baseline and resources, develop and test in isolated scope, collect genuine evidence, evaluate gate, update dashboard and backup. Obtain separate release approval before production.</p>
+<section id="troubleshoot"><h2>13. Troubleshooting and recommended routine</h2><table><tr><th>Symptom</th><th>Action</th></tr><tr><td>Init already exists</td><td>Use the existing state; never delete it just to initialize.</td></tr><tr><td>Resource hold</td><td>Free space safely, check host usage and review configured thresholds.</td></tr><tr><td>Running hold</td><td>Confirm worker stopped and reconcile side effects; then resolve with evidence.</td></tr><tr><td>Stale or blocked job</td><td>Review current revision/config and failed dependency, then enqueue new work.</td></tr><tr><td>Gate hold</td><td>Correct evidence, open findings and independent review; rerun for current SHA.</td></tr><tr><td>External operation fails</td><td>Check approval, key, scope, provider/API, scanner cache or isolated database. Reconcile before a fresh job.</td></tr><tr><td>Dashboard disconnected</td><td>Check loopback service process and port; restart with same state.</td></tr></table><p>Each development session: load EIEF Core, reconcile project state and permissions, assess baseline and resources, develop and test in isolated scope, collect genuine evidence, evaluate gate, update dashboard and backup. Obtain separate release approval before production.</p>
 <h3>AI assistant instruction</h3><pre>Read skills/eief-core/SKILL.md and the toolkit README.
-Keep V4 unchanged. Use current repository and private project state.
+Verify the application revision and reconcile the current private project state.
 Run or initialize the toolkit only as needed. Review status and policy.
 Implement authorized development tasks, test and capture evidence.
 Use approved integrations only. Escalate production and spending.

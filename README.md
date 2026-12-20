@@ -6,6 +6,8 @@
 
 EIEF is a **standalone framework**. It contains its own methodology, operating instructions, control modules, reference templates, security evidence catalogue, automation utilities, tests, and documentation. You do **not** need another methodology or skill to understand its requirements.
 
+[Install EIEF in your assistant](#3-install-and-use-eief-with-your-ai-assistant) · [Resume a project from a checkpoint](#resume-an-interrupted-rsvp-fix) · [Download the searchable manual](https://github.com/f5digitalpk/eief/raw/refs/heads/main/skills/eief-automation-engine/docs/How-to-Use-EIEF-Automation-Engine.html)
+
 ## At a glance
 
 | Area | Included in EIEF 1.0 |
@@ -45,7 +47,7 @@ From the root of this framework checkout, build a packet of just the controls ne
 python3 skills/eief-core/scripts/context.py packet --profile fix --sections 144 --rows V100 --max-bytes 4096
 ```
 
-For work spanning sessions, keep a small checkpoint in approved private project storage. It records the goal, acceptance condition, source references, open holds, failures, live jobs and next action. The offline helper rejects a mismatched project, task or candidate, an expired review window, or a packet over budget. Supply the previous checkpoint to detect a missing hold, failure, job or open question. A successor still needs to check current access and live state. Markdown-only hosts can use the same fields and checks manually. [Checkpoint instructions and worked example](skills/eief-core/references/03-memory.md)
+For work spanning sessions, keep a small checkpoint in approved private project storage. It records the goal, acceptance condition, source references, open holds, failures, live jobs and next action. The offline helper rejects a mismatched project, task or candidate, an expired review window, or a packet over budget. Supply the previous checkpoint to detect a missing hold, failure, job or open question. A successor still needs to check current access and live state. Markdown-only hosts can use the same fields and checks manually. [Checkpoint format](skills/eief-core/references/03-memory.md) · [Worked RSVP example](#resume-an-interrupted-rsvp-fix)
 
 ### What you can ask an EIEF-enabled assistant
 
@@ -58,6 +60,10 @@ For work spanning sessions, keep a small checkpoint in approved private project 
 - “Generate a project handover that separates completed work from unresolved risks and pending approvals.”
 
 The quality of the answer depends on the **source material, actual execution tools, connected services, reviewer availability, and project authority**. EIEF does not give an assistant hidden repository access, persistent background execution, autonomous decision rights or the ability to certify a system.
+
+**For a project-wide adoption assessment**
+
+> Use EIEF Core 1.0 as the engineering and assurance operating framework for this project. Inspect the actual repository, approved requirements and current Git commit before making claims. Assess architecture, security, data isolation, UI/UX, testing, CI/CD, performance and recovery controls as relevant. Produce prioritized gaps, a bounded implementation plan, required tests, evidence owners, independent-review requirements and decisions needing authorization. Make changes only within the tools and permissions actually available. Do not fabricate execution, approval or compliance evidence.
 
 ## EIEF Core: 18 engineering and assurance modules
 
@@ -143,13 +149,60 @@ python3 -m unittest discover -s skills/eief-automation-engine -p 'test_*.py' -v
 
 These are local structural and regression checks. Passing them does not establish application security or production readiness.
 
-### 3. Apply EIEF to your software project
+### 3. Install and use EIEF with your AI assistant
 
-Supply the [EIEF Core skill](skills/eief-core/SKILL.md) to your AI assistant, identify the **target application repository**, and ask for a baseline assessment and a scoped engineering assignment.
+For a skill upload, make a ZIP of the **committed EIEF Core directory**. Run this command in the root of a reviewed EIEF Git checkout. It writes `eief-core.zip` beside the checkout, with `eief-core/SKILL.md`, the references and the offline helpers inside. Choose a fresh output path if you already have a ZIP there.
 
-**Example starting instruction:**
+```sh
+git archive --format=zip --prefix=eief-core/ -o ../eief-core.zip HEAD:skills/eief-core
+```
 
-> Use EIEF Core 1.0 as the engineering and assurance operating framework for this project. Inspect the actual repository, approved requirements and current Git commit before making claims. Assess architecture, security, data isolation, UI/UX, testing, CI/CD, performance and recovery controls as relevant. Produce prioritized gaps, a bounded implementation plan, required tests, evidence owners, independent-review requirements and decisions needing authorization. Make changes only within the tools and permissions actually available. Do not fabricate execution, approval or compliance evidence.
+Without Git, download the repository ZIP from GitHub’s **Code** menu, extract it and compress only its `skills/eief-core` folder. Inspect the resulting archive for `eief-core/SKILL.md`.
+
+For a chat or Gem, download the [portable Markdown reference](https://github.com/f5digitalpk/eief/raw/refs/heads/main/skills/portable/eief-core.md) or a smaller packet. These chat workflows need no engine, provider API key or running service. The optional local examples use Python 3.9+ and Git. If your Python 3 executable is `python3` or `py -3`, substitute it for `python`.
+
+| Platform | Set up EIEF | Use it |
+| --- | --- | --- |
+| ChatGPT | In an eligible workspace open **Plugins → Skills → Add → Upload from your computer** and select the ZIP. Confirm EIEF Core appears under Installed after review. If Skills is unavailable and project uploads are allowed, create a Project, add the portable reference and put “Use EIEF Core for this project” in project instructions. | Start a chat with the installed skill, or inside that Project, and use the first-task prompt below. [Skills](https://help.openai.com/en/articles/20001066-skills-in-chatgpt) · [Projects](https://help.openai.com/en/articles/10169521-projects-in-chatgpt) |
+| Claude | In Claude’s **Plugins → Add → Upload plugin**, upload the ZIP and verify the skill is enabled. In the Customize layout use **Customize → Skills → + → Create skill → Upload a skill**. Custom skills require code execution and workspace permission. | In a new Claude chat, ask for EIEF Core by name and supply the task. [Claude Help](https://support.claude.com/en/articles/12512180-use-skills-in-claude) |
+| Gemini | On the Gemini website open **Gems → New Gem**, name it **EIEF Core**, and set its instructions to use the attached EIEF reference and report the evidence for each result. Add the portable file under **Knowledge → Add files**, then save. | Open your saved Gem and give it the first-task prompt. Add project-specific context only to an authorised conversation. [Gemini Help](https://support.google.com/gemini/answer/15146780?hl=en) |
+| DeepSeek | Start a chat and paste the output of the packet command below, or attach it as a text file if file input is available. This sets up EIEF for that conversation. | Send the first-task prompt in the same chat. For a new conversation, supply the current packet again. [DeepSeek Docs](https://api-docs.deepseek.com/guides/build_a_chatbot/) |
+
+Generate a small packet from the EIEF checkout for a text-only chat:
+
+```sh
+python skills/eief-core/scripts/context.py packet --profile fix --max-bytes 4096
+```
+
+**First task**
+
+> Use EIEF Core. A second RSVP request creates a duplicate registration. Select the starting profile, propose one regression test, and tell me what evidence would show the bug is fixed.
+
+Look for the `fix` profile and a test that submits the same RSVP twice and checks that exactly one registration exists. An assistant without repository or test access can propose the check and identify it as unrun.
+
+#### Resume an interrupted RSVP fix
+
+The first engineer saved a checkpoint for `alumni-portal / rsvp-17`. Its acceptance condition is **two identical requests produce one registration**. Release hold `H-17` is open and import job `JOB-9` has an unknown outcome. Only local investigation and testing are authorised.
+
+**First session.** Set `REV` to the full commit ID from the clean application checkout (`git rev-parse --verify HEAD`). Set `STATE` to an approved private directory outside Git. From the EIEF checkout create the draft:
+
+```sh
+python skills/eief-core/scripts/context.py draft "$STATE/first.json" --project alumni-portal --task rsvp-17 --revision "$REV"
+```
+
+Fill in the goal, acceptance condition, authority reference, next action, UTC review dates and both open records. Save this reviewed snapshot as `first.json`.
+
+**Next session.** Recover the state directory, recheck the application revision and current permissions, and prepare `current.json` from the reviewed records. For this rehearsal, omit `JOB-9` from the proposed successor to see the check work. Run:
+
+```sh
+python skills/eief-core/scripts/context.py packet --profile handover --project alumni-portal --task rsvp-17 --revision "$REV" --checkpoint "$STATE/current.json" --previous "$STATE/first.json" --max-bytes 8192
+```
+
+If the successor omits `JOB-9`, the command exits with code 2 and emits no packet. After checking the source, carry the job forward with the same ID and kind if it is still open. Run the comparison again. A successful packet contains `H-17`, `JOB-9` and the four handover controls. Share only the approved contents with the next assistant.
+
+> Use EIEF Core to resume alumni-portal / rsvp-17 from the attached packet. State the candidate, acceptance test, open IDs, and the next authorised step. Identify anything you cannot verify from the current sources.
+
+The successor should keep release on hold, check the import’s outcome before any retry, and run or request the local duplicate-RSVP regression. The manual includes shell setup for Windows, macOS and Linux, completed example records and both outcomes. [Download the searchable HTML manual](https://github.com/f5digitalpk/eief/raw/refs/heads/main/skills/eief-automation-engine/docs/How-to-Use-EIEF-Automation-Engine.html) and open it in a browser. Search for **Resume a project**.
 
 ### 4. Optional: initialize the automation engine for a trusted project
 
