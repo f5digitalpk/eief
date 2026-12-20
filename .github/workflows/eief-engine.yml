@@ -1,4 +1,4 @@
-name: Fast Track toolkit checks
+name: EIEF checks
 # Explicit dispatch avoids starting hosted jobs during installation.
 on:
   workflow_dispatch:
@@ -12,6 +12,10 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
+      - name: Core skill integrity, context and portable distribution
+        run: |
+          python3 -B skills/eief-core/scripts/check.py
+          python3 -B -m unittest discover -s skills/eief-core/tests -v
       - name: Toolkit tests and committed secret indicators (release gate remains separate)
         run: |
           python3 skills/eief-automation-engine/ci.py --checks-only --state "$RUNNER_TEMP/fast-track-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"

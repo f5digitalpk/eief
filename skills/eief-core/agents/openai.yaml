@@ -1,4 +1,4 @@
 interface:
   display_name: "EIEF Core"
-  short_description: "Map audit evidence to secure development and CI checks"
-  default_prompt: "Use $eief-core to map this change to preventive controls, tests and evidence owners."
+  short_description: "Build, verify and resume scoped software changes with AI"
+  default_prompt: "Use $eief-core to deliver this software task, select the relevant controls, verify the result and prepare a concise handover."

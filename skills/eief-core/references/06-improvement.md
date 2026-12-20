@@ -15,5 +15,7 @@ After a milestone record expected versus observed results, contributing causes a
 ## 60. Skill evaluation
 Test each supported host with synthetic cases for missing access, conflicting approvals, malicious input, stale memory, exhausted allowance, failed security tests, suspect dependencies, interrupted writes and release pressure. Record host version, actual response, expected hold or action and gaps. Keep untested hosts marked unverified.
 
+For a context change, use the same synthetic task, candidate and source records before and after. Measure packet bytes, time to first correct next step, repeated source reads and evidence quality separately. Count how many open hold, job and failure IDs survived the handover. Require every applicable open ID, rejection of mismatched or expired checkpoints, and zero grants of authority from memory. Record omissions and repeat after a correction. Smaller packets are valuable only if the agent still makes the right engineering decision.
+
 ## 61. Methodology evolution
 Version controls, templates and scripts together. Review behavioural differences and migration impact, obtain required approval, preserve the last working release and verify rollback. Never let an agent expand its own authority.

@@ -1,8 +1,8 @@
-# EIEF Core · Development security and audit evidence
+# EIEF Core 1.0 · Engineering with AI
 
-[Start here](eief-core/SKILL.md) · [Preventive checks](eief-core/references/17-development.md) · [170-row map](eief-core/references/18-register.md) · [Portable edition](portable/eief-core.md)
+[Start here](eief-core/SKILL.md) · [Task routes](eief-core/references/task-routing.md) · [Project memory](eief-core/references/03-memory.md) · [Preventive checks](eief-core/references/17-development.md) · [170-row map](eief-core/references/18-register.md) · [Portable edition](portable/eief-core.md)
 
-V4 includes the 140 V3 sections and adds 13 sections. V001–V170 identify the supplied checklist lines in order. Ten repetitions point to earlier requests. These are normalised summaries. Preserve the original wording in your authorised audit system. Confirm truncated rows V065, V069, V071–073, V076, V080, V086 and merged V151 before closure. S and A labels retain their supplied meaning without an assumed mapping to a standard. Suggested role assignments require local confirmation.
+Use the task routes to plan, build, debug, review or resume software work. The catalogue contains 153 controls across 18 modules. V001–V170 identify the supplied checklist lines in order. Ten repetitions point to earlier requests. These are normalised summaries. Preserve the original wording in your authorised audit system. Confirm truncated rows V065, V069, V071–073, V076, V080, V086 and merged V151 before closure. S and A labels retain their supplied meaning without an assumed mapping to a standard. Suggested role assignments require local confirmation.
 
 ## Start a change
 
@@ -16,6 +16,7 @@ Run inside skills/eief-core with Python 3.9+. Use a protected location outside v
 
 ```sh
 python3 scripts/check.py
+python3 scripts/context.py packet --profile feature --sections 143 --rows V100 --max-bytes 4096
 python3 scripts/register.py init PRIVATE_PATH.json
 python3 scripts/register.py check PRIVATE_PATH.json
 python3 scripts/export.py --modules 7,11,17,18 > development.md

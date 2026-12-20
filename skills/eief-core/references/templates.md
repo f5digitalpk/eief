@@ -42,3 +42,6 @@ Record row ID, canonical ID, owner, system, period, applicability, candidate or 
 Example — V100, synthetic incomplete order. Expect validation failure with no database change. Compare before and after state and inspect sanitised errors. Leave open until observed results and reviewer evidence exist.
 
 When local Python tools are available run python3 scripts/register.py init PRIVATE_PATH.json outside version control. Fill the generated records in protected storage. Run python3 scripts/register.py check PRIVATE_PATH.json to flag open or incomplete records. Exit 0 means structurally complete declarations only, 1 means open items, 2 means malformed input. This is a full review register. For a single change use the scoped record above. Never put the full organisational register into every build.
+
+## Compact successor record
+Use the checkpoint format and worked example in module 03. For each active ID keep its kind, owner, current state and evidence pointer. Compare against the last reviewed checkpoint as well as live records. Record a source-backed resolution under the same ID before retiring a hold, failure, job or open question.

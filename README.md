@@ -35,6 +35,18 @@ When an AI assistant has access to [EIEF Core](skills/eief-core/SKILL.md) and is
 8. **Prepare release and operational readiness.** Confirm migration, monitoring, backups, restore tests, rollback, incident response, runbooks and handover requirements relevant to the project.
 9. **Report decisions and hand over clearly.** Produce a traceable status with completed work, evidence, unresolved findings, blockers, approvers, and the next authorized action.
 
+### Start small or resume a task
+
+For a bug, ask the assistant to reproduce the symptom through a supported entry point, fix it and run a regression check. For a new application, ask for one runnable user journey before expanding the design. EIEF has nine starting profiles and checks for libraries, services, user interfaces, data pipelines and hardware-constrained systems. [Software delivery routes](skills/eief-core/references/task-routing.md)
+
+From the root of this framework checkout, build a packet of just the controls needed for an assignment. This example adds transaction integrity and the malformed-transaction evidence row to the bug-fix profile.
+
+```sh
+python3 skills/eief-core/scripts/context.py packet --profile fix --sections 144 --rows V100 --max-bytes 4096
+```
+
+For work spanning sessions, keep a small checkpoint in approved private project storage. It records the goal, acceptance condition, source references, open holds, failures, live jobs and next action. The offline helper rejects a mismatched project, task or candidate, an expired review window, or a packet over budget. Supply the previous checkpoint to detect a missing hold, failure, job or open question. A successor still needs to check current access and live state. Markdown-only hosts can use the same fields and checks manually. [Checkpoint instructions and worked example](skills/eief-core/references/03-memory.md)
+
 ### What you can ask an EIEF-enabled assistant
 
 - “Apply EIEF to this repository and identify the most important engineering and security gaps.”
@@ -125,6 +137,7 @@ cd eief
 
 ```sh
 python3 skills/eief-core/scripts/check.py
+python3 -m unittest discover -s skills/eief-core/tests -v
 python3 -m unittest discover -s skills/eief-automation-engine -p 'test_*.py' -v
 ```
 
@@ -220,8 +233,8 @@ eief/
     ├── eief-core/
     │   ├── SKILL.md                   # AI assistant skill entrypoint
     │   ├── agents/openai.yaml         # Skill display metadata
-    │   ├── references/                # 18 modules + templates
-    │   └── scripts/                   # Validation, register, export
+    │   ├── references/                # 18 modules, task routes and templates
+    │   └── scripts/                   # Validation, packets, checkpoints, register and export
     ├── eief-automation-engine/
     │   ├── README.md                  # Technical operational reference
     │   ├── toolkit.py                 # Baseline, policy, gate, history, backup
