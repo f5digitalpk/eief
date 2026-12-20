@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+*.db*
+*.sqlite*
+dashboard.html
+report.json
+register.json
+reply.json
+request.json
+distribution/
+*.dbbackup
+*.advice.json
+*.findings.json
+*.security.json
+*.log

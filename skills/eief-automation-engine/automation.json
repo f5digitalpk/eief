@@ -1,0 +1,16 @@
+{
+  "version": 2,
+  "approval": {"id": "", "expires_utc": "", "operations": []},
+  "intervals": {"baseline": 3600, "monitor": 60, "security": 3600, "documentation": 3600, "toolkit-backup": 86400},
+  "max_attempts": 2,
+  "max_ai_requests_per_day": 0,
+  "max_output_tokens": 512,
+  "max_load_per_cpu": 1.5,
+  "max_state_mb": 1024,
+  "providers": {},
+  "targets": [],
+  "databases": {},
+  "commands": {},
+  "webhook": {},
+  "smtp": {}
+}

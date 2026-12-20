@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "jobs": ["baseline", "monitor", "gate", "backup", "dashboard"],
+  "providers": ["local"],
+  "required": ["tests", "security", "independent-review"],
+  "blocking": ["critical", "high"],
+  "minimum_free_mb": 256,
+  "minimum_available_ram_mb": 0,
+  "indicators": {
+    "tests": ["tests", "test", "spec"],
+    "pipeline": [".github/workflows", ".gitlab-ci.yml", "Jenkinsfile"],
+    "security contact": ["SECURITY.md", ".github/SECURITY.md"],
+    "recovery plan": ["docs/recovery.md", "DRP.md"],
+    "dependency lock": ["composer.lock", "package-lock.json", "uv.lock", "poetry.lock", "go.sum", "Cargo.lock"]
+  }
+}

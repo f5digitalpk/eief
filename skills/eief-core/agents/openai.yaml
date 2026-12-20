@@ -1,0 +1,4 @@
+interface:
+  display_name: "EIEF Core"
+  short_description: "Map audit evidence to secure development and CI checks"
+  default_prompt: "Use $eief-core to map this change to preventive controls, tests and evidence owners."

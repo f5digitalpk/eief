@@ -1,0 +1,17 @@
+name: Fast Track toolkit checks
+# Explicit dispatch avoids starting hosted jobs during installation.
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  toolkit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Toolkit tests and committed secret indicators (release gate remains separate)
+        run: |
+          python3 skills/eief-automation-engine/ci.py --checks-only --state "$RUNNER_TEMP/fast-track-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"

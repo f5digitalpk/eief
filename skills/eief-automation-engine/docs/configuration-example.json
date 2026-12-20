@@ -1,0 +1,28 @@
+{
+  "approval": {
+    "id": "CHANGE-123",
+    "expires_utc": "REPLACE_WITH_APPROVED_UTC_EXPIRY",
+    "operations": ["scan:trivy", "ai:openai", "database:app", "webhook"]
+  },
+  "intervals": {
+    "baseline": 3600,
+    "monitor": 60,
+    "security": 3600,
+    "scan:trivy": 86400,
+    "documentation": 3600,
+    "toolkit-backup": 86400,
+    "database:app": 86400,
+    "ai:openai": 86400
+  },
+  "providers": {"openai": {"model": "REPLACE_WITH_APPROVED_MODEL"}},
+  "max_ai_requests_per_day": 1,
+  "databases": {"app": {"engine": "sqlite", "source": "/absolute/private/app.sqlite"}},
+  "commands": {
+    "trivy": {
+      "argv": ["/absolute/python", "/absolute/toolkit/pipelines/trivy_adapter.py", "/absolute/trivy"],
+      "timeout": 660,
+      "secret_env": []
+    }
+  },
+  "webhook": {"url": "https://approved.example.invalid/alerts", "token_env": "FT_WEBHOOK_TOKEN"}
+}
